@@ -1,0 +1,2 @@
+class_name PlayerPhysics
+extends CharacterBody2D
