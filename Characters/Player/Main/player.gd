@@ -23,7 +23,6 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	player_input.update_input()
-	locomotion_state_machine._physics_process(_delta)
 	move_and_slide()
 
 

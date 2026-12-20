@@ -13,7 +13,8 @@ func on_process(_delta: float) -> void:
 
 #---------------------------------------------------------------------------------------------------
 
-func on_physics_process(_delta: float) -> void:
+func on_physics_process(delta: float) -> void:
+	apply_gravity(delta)
 	player_node.velocity.x = player_node.player_input.horizontal_input * player_node.movement_data.run_speed
 	
 	if player_node.is_on_floor() and player_node.player_input.horizontal_input == 0.0:
