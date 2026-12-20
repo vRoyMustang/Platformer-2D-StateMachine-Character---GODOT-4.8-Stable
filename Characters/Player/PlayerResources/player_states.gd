@@ -1,5 +1,5 @@
 class_name PlayerStates
-extends Resource
+extends RefCounted
 
 # PLAYER BASIC STATES
 const IdleState: StringName = "IdleState"

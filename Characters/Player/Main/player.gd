@@ -1,9 +1,15 @@
 class_name Player
 extends CharacterBody2D
 
-var player_sprite: PlayerSprite
-var player_input: PlayerInput
-var player_physics: PlayerPhysics
+
+## Onready Variables
+@onready var player_sprite: PlayerSprite = %PlayerSprite
+@onready var player_input: PlayerInput = %PlayerInput
+
+
+# Export Variables
+@export var movement_data: PlayerMovementData
+
 
 #---------------------------------------------------------------------------------------------------
 
@@ -14,8 +20,9 @@ func _physics_process(_delta: float) -> void:
 
 #---------------------------------------------------------------------------------------------------
 
+
 func set_facing_direction() -> void:
-	if player_input.move_direction == Vector2i.LEFT:
-		player_sprite.flip_h = true
-	elif player_input.move_direction == Vector2i.RIGHT:
+	if player_input.horizontal_input >= 0:
 		player_sprite.flip_h = false
+	elif player_input.horizontal_input <= 0:
+		player_sprite.flip_h = true

@@ -1,11 +1,13 @@
 class_name StateMachine  # StateMachine generica
 extends Node
 
+signal state_changed (previous_state_name: StringName, new_state_name : StringName)
+
 @export var default_state: StateBase
 
 var controlled_node: Node         
 var current_state: StateBase     
-var states: Dictionary = {}       
+var states: Dictionary[StringName, StateBase] = {}       
 
 #---------------------------------------------------------------------------------------------------
 
@@ -17,7 +19,14 @@ func _ready() -> void:
 		push_error("%s: SETEAR UN STATE POR DEFECTO EN EL INSPECTOR ANTES DE INICIAR" % name)
 		return
 	
+	
 	_register_states()
+	
+	
+	if !states.has(default_state):
+		push_error("%s: NO SE ENCONTRO EL ESTADO" % name, " EN LA ESCENA")
+		return
+	
 	
 	# ESPERAMOS QUE EL NODO CONTROLADOR ESTE LISTO ANTES DE INICIAR
 	if not controlled_node.is_node_ready():
@@ -60,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Uso: state_machine.change_to(PlayerStates.MoveState)
-func change_to(new_state: StringName) -> void:
+func change_to(new_state: StringName) -> void:	
 	if !states.has(new_state):
 		push_error("ESTADO ", new_state ," NO ENCONTRADO REVISAR HIJOS DEL STATEMACHINE")
 		return
@@ -68,6 +77,10 @@ func change_to(new_state: StringName) -> void:
 	var next_state: StateBase = states[new_state]
 	
 	if next_state == current_state:
+		return
+	
+	if current_state == null:
+		push_error("SETEAR UN ESTADO NUEVO EN LA FUNCION StateMachine.ChangeTo PARA CAMBIAR DE ESTADO")
 		return
 	
 	current_state.exit()

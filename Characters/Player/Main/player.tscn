@@ -1,26 +1,35 @@
 [gd_scene format=3 uid="uid://c5evvp5djl8ts"]
 
 [ext_resource type="Script" uid="uid://de1u7mfjgcdh2" path="res://Characters/Player/Main/player.gd" id="1_glye4"]
+[ext_resource type="Script" uid="uid://hxlaghuofsg6" path="res://Characters/Player/PlayerComponents/player_input.gd" id="2_1lbon"]
 [ext_resource type="Script" uid="uid://b0s74vxxvtvcr" path="res://StateMachine/state_machine.gd" id="2_i35ke"]
+[ext_resource type="Resource" uid="uid://bet7o3lm1gvou" path="res://Characters/Player/PlayerResources/movement_data.tres" id="2_wmivl"]
 [ext_resource type="Script" uid="uid://1akuyvwtlvb2" path="res://Characters/Player/PlayerStates/state_idle.gd" id="3_1lbon"]
+[ext_resource type="Script" uid="uid://c7vvfrx1v4o2j" path="res://Characters/Player/PlayerComponents/player_sprite.gd" id="3_wmivl"]
 [ext_resource type="Script" uid="uid://vkjthyxbcvnv" path="res://Characters/Player/PlayerStates/state_move.gd" id="4_wmivl"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_bqsbk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
 size = Vector2(11, 13)
 
-[node name="Player" type="CharacterBody2D" unique_id=319967717]
-motion_mode = 1
-script = ExtResource("1_glye4")
-metadata/_edit_group_ = true
+[sub_resource type="SpriteFrames" id="SpriteFrames_bqsbk"]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=850516243]
-scale = Vector2(11, 12.999999)
-sprite_frames = SubResource("SpriteFrames_bqsbk")
+[node name="Player" type="CharacterBody2D" unique_id=319967717]
+script = ExtResource("1_glye4")
+movement_data = ExtResource("2_wmivl")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=882036554]
 shape = SubResource("RectangleShape2D_x3wgy")
+
+[node name="PlayerComponents" type="Node" parent="." unique_id=1031549238]
+
+[node name="PlayerInput" type="Node" parent="PlayerComponents" unique_id=274767568]
+script = ExtResource("2_1lbon")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="PlayerComponents" unique_id=850516243]
+scale = Vector2(11, 12.999999)
+sprite_frames = SubResource("SpriteFrames_bqsbk")
+script = ExtResource("3_wmivl")
 
 [node name="LocomationMachine" type="Node" parent="." unique_id=732956171 node_paths=PackedStringArray("default_state")]
 script = ExtResource("2_i35ke")
