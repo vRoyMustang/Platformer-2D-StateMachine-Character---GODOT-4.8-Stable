@@ -19,27 +19,26 @@ func _ready() -> void:
 		push_error("%s: SETEAR UN STATE POR DEFECTO EN EL INSPECTOR ANTES DE INICIAR" % name)
 		return
 	
+	if default_state.get_parent() != self:
+		push_error("%s: SETEAR UN STATE POR DEFECTO EN EL INSPECTOR ANTES DE INICIAR" % name)
+		return
+	
 	
 	_register_states()
 	
 	
-	if !states.has(default_state):
-		push_error("%s: NO SE ENCONTRO EL ESTADO" % name, " EN LA ESCENA")
-		return
-	
-	
-	# ESPERAMOS QUE EL NODO CONTROLADOR ESTE LISTO ANTES DE INICIAR
-	if not controlled_node.is_node_ready():
+	if not controlled_node.is_node_ready(): # ESPERAMOS QUE EL NODO CONTROLADOR ESTE LISTO ANTES DE INICIAR
 		await controlled_node.ready
+	
 	
 	_start_default_state()
 
 
-## Le da a TODOS los estados hijos acceso al nodo controlado y a la maquina.
-func _register_states() -> void:
+
+func _register_states() -> void: # Damos acceso a los estados hijos al nodo controlado y s la maquina
 	for child in get_children():
 		if child is StateBase:
-			states[String(child.name)] = child
+			states[child.name] = child
 			child.controlled_node = controlled_node
 			child.state_machine = self
 
@@ -75,6 +74,8 @@ func change_to(new_state: StringName) -> void:
 		return
 	
 	var next_state: StateBase = states[new_state]
+	
+	state_changed.emit(current_state.name, next_state.name)
 	
 	if next_state == current_state:
 		return

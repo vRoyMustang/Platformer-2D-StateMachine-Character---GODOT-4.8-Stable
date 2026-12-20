@@ -3,5 +3,6 @@ extends RefCounted
 
 # PLAYER BASIC STATES
 const IdleState: StringName = "IdleState"
-const MoveState: StringName = "MoveState"
+const RunState: StringName = "RunState"
 const JumpState: StringName = "JumpState"
+const FallState: StringName = "FallState"

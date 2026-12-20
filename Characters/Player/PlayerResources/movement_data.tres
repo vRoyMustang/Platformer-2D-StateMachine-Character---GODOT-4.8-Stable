@@ -6,5 +6,5 @@
 script = ExtResource("1_pbci3")
 run_speed = 90.0
 ground_acceleration = 10.0
-ground_fiction = 5.0
+ground_friction = 5.0
 metadata/_custom_type_script = "uid://c7skpdws03gae"

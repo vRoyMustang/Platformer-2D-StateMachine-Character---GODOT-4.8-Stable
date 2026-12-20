@@ -1,9 +1,10 @@
 extends PlayerBaseState
+## JUMP STATE
 
 #---------------------------------------------------------------------------------------------------
 
 func enter() -> void:
-	print("ESTADO ACTUAL: ", str(self.name))
+	pass
 
 #---------------------------------------------------------------------------------------------------
 
@@ -13,7 +14,14 @@ func on_process(_delta: float) -> void:
 #---------------------------------------------------------------------------------------------------
 
 func on_physics_process(_delta: float) -> void:
-	pass
+	if player_node.is_on_floor() and player_node.player_input.horizontal_input == 0.0:
+		state_machine.change_to(PlayerStates.IdleState)
+	
+	if player_node.is_on_floor() and player_node.player_input.horizontal_input != 0.0:
+		state_machine.change_to(PlayerStates.RunState)
+	
+	if !player_node.is_on_floor() and player_node.velocity.y < 0:
+		state_machine.change_to(PlayerStates.FallState)
 
 #---------------------------------------------------------------------------------------------------
 

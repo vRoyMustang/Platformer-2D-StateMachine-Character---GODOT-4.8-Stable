@@ -1,9 +1,9 @@
 class_name PlayerSprite
 extends AnimatedSprite2D
 
-func play_anim(anim: StringName) -> void:
-	if !anim:
-		push_error("VERIFICAR QUE SEA LA ANIMACION CORRECTA")
+func play_anim(anim_name: StringName) -> void:
+	if !sprite_frames.has_animation(anim_name):
+		push_error("%s NO SE HA ENCONTRADO LA ANIMACION: ", %s)
 		return
 	
-	play(anim)
+	play(anim_name)

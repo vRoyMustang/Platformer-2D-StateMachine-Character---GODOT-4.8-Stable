@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://1akuyvwtlvb2" path="res://Characters/Player/PlayerStates/state_idle.gd" id="3_1lbon"]
 [ext_resource type="Script" uid="uid://c7vvfrx1v4o2j" path="res://Characters/Player/PlayerComponents/player_sprite.gd" id="3_wmivl"]
 [ext_resource type="Script" uid="uid://vkjthyxbcvnv" path="res://Characters/Player/PlayerStates/state_move.gd" id="4_wmivl"]
+[ext_resource type="Script" uid="uid://cn4ttjostja37" path="res://Characters/Player/PlayerStates/state_jump.gd" id="8_dkdnd"]
+[ext_resource type="Script" uid="uid://dphae1xav1tk4" path="res://Characters/Player/PlayerStates/state_fall.gd" id="9_8jhxd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
 size = Vector2(11, 13)
@@ -21,22 +23,36 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=882036554]
 shape = SubResource("RectangleShape2D_x3wgy")
 
+[node name="Timer" type="Timer" parent="." unique_id=58579733]
+unique_name_in_owner = true
+wait_time = 0.15
+one_shot = true
+
 [node name="PlayerComponents" type="Node" parent="." unique_id=1031549238]
 
 [node name="PlayerInput" type="Node" parent="PlayerComponents" unique_id=274767568]
+unique_name_in_owner = true
 script = ExtResource("2_1lbon")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="PlayerComponents" unique_id=850516243]
+unique_name_in_owner = true
 scale = Vector2(11, 12.999999)
 sprite_frames = SubResource("SpriteFrames_bqsbk")
 script = ExtResource("3_wmivl")
 
-[node name="LocomationMachine" type="Node" parent="." unique_id=732956171 node_paths=PackedStringArray("default_state")]
+[node name="LocomotionMachine" type="Node" parent="." unique_id=732956171 node_paths=PackedStringArray("default_state")]
+unique_name_in_owner = true
 script = ExtResource("2_i35ke")
 default_state = NodePath("IdleState")
 
-[node name="IdleState" type="Node" parent="LocomationMachine" unique_id=1109028476]
+[node name="IdleState" type="Node" parent="LocomotionMachine" unique_id=1109028476]
 script = ExtResource("3_1lbon")
 
-[node name="MoveState" type="Node" parent="LocomationMachine" unique_id=1472280607]
+[node name="RunState" type="Node" parent="LocomotionMachine" unique_id=1472280607]
 script = ExtResource("4_wmivl")
+
+[node name="JumpState" type="Node" parent="LocomotionMachine" unique_id=1430003765]
+script = ExtResource("8_dkdnd")
+
+[node name="FallState" type="Node" parent="LocomotionMachine" unique_id=1900149388]
+script = ExtResource("9_8jhxd")
