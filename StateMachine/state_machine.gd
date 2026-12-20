@@ -20,7 +20,7 @@ func _ready() -> void:
 		return
 	
 	if default_state.get_parent() != self:
-		push_error("%s: SETEAR UN STATE POR DEFECTO EN EL INSPECTOR ANTES DE INICIAR" % name)
+		push_error("DEFAULT_STATE NO ES HIJO DE LA MAQUINA")
 		return
 	
 	
@@ -75,14 +75,14 @@ func change_to(new_state: StringName) -> void:
 	
 	var next_state: StateBase = states[new_state]
 	
-	state_changed.emit(current_state.name, next_state.name)
-	
 	if next_state == current_state:
 		return
 	
 	if current_state == null:
 		push_error("SETEAR UN ESTADO NUEVO EN LA FUNCION StateMachine.ChangeTo PARA CAMBIAR DE ESTADO")
 		return
+	
+	state_changed.emit(current_state.name, next_state.name)
 	
 	current_state.exit()
 	current_state = next_state

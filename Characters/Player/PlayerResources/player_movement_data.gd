@@ -5,3 +5,6 @@ extends Resource
 @export_range(0.0, 100.0, 1.0, "suffix:px/s") var run_speed: float = 0.0
 @export_range(0.0, 100.0, 1.0, "suffix:px/s") var ground_acceleration: float = 0.0
 @export_range(0.0, 100.0, 1.0, "suffix:px/s") var ground_friction: float = 0.0
+
+# MAXIMA VELOCIDAD DE CAIDA EN PIXELES/SEGUNDO
+var max_fall_speed: float = minf(300.0, 550.0)
